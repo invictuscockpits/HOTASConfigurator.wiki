@@ -45,7 +45,8 @@ There is no real reason for you to use this setting, but I left it just in case.
 - Flips the direction of axis output.  
   Example: pull stick back = positive pitch instead of negative.
 
-  - This tool is not really useful for our application, but I left it in in case you decide to fix something yourself and accidentally invert the axis.
+This tool is not really useful for our application, but I left it in in case you decide to fix something yourself and accidentally invert the axis.
+
 ---
 
 ## Filters and Deadband
