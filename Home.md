@@ -32,5 +32,5 @@ Firmware updates are flashed directly from the Configurator — you don’t need
 
 The Configurator is designed specifically for Invictus hardware. It is not a general-purpose joystick builder tool.
 
-For firmware source details, see [FreeJoy project](https://github.com/FreeJoy-Team/FreeJoy?utm_source=chatgpt.com)
+For firmware source details, see [FreeJoy project](https://github.com/FreeJoy-Team/FreeJoy)
  which this software is originally based on.
