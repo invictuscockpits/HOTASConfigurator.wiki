@@ -1,5 +1,3 @@
-# Developer Mode
-
 The **Developer Mode** tab is a hidden section of the Invictus HOTAS Configurator.  
 It is intended for factory use and advanced users only.  
 
