@@ -21,7 +21,7 @@ If your device becomes unresponsive or cannot be flashed via USB, you can recove
 
 ---
 
-![Gen 3 Control Board](url)
+<img src="https://github.com/invictuscockpits/HOTASConfigurator/blob/main/src/Images/VFT_Controller_render.PNG" alt="Gen 3 Board" width="300" align="right">
 
 ## 🔌 Connecting the ST-Link
 1. There is either a four pin header or for through holes with pads at the op of your Control Board.  From left to right, the pads/pins are:
@@ -29,6 +29,7 @@ If your device becomes unresponsive or cannot be flashed via USB, you can recove
   -SWDIO
   -SWCLK
   -GND
+<br clear="left"/>
 2. Connect the ST-Link pins to the device using the DuPont connectors included with the ST-Link either directly to the board four pin header or the pogo-pin clamp if you do not have a header:  
    - **3.3V → 3.3V** 
    - **SWDIO → SWDIO**  
