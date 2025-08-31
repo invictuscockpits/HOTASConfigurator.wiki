@@ -67,4 +67,20 @@ During firmware updates, you may see these messages:
   - Press **Shift + D** to toggle Developer Mode.  
   - This adds the Developer tab for factory anchor tools.
 
+---
+
+## 🕹️ Legacy Configurator
+
+If you are using an older Invictus VFT or SSC device with a firmware version earlier than v2.1.1, it is not supported by the Invictus HOTAS Configurator.  To update to a firmware version that can use the Invictus HOTAS Configurator, please take the following steps:
+- Download the [Legacy Invictus VFT Configurator Software](https://invictuscockpits.com/pages/invictus-vft-configurator-software) and open it to use it to flash the new firmware.  
+- [Download Latest Firmware Release](https://github.com/invictuscockpits/HOTASFirmware/releases/latest).  Specifically, you will need the .bin file.  Make note of where you saved it. (Likely your downloads folder.)
+- Navigate to the advanced settings tab of the legacy configurator.  
+- Click "Enter Flasher Mode"
+  - The device will reset.  When it returns, it should have **Invictus Flasher** as the device name, and the green indicator beneath should show **connected** but without the firmware version. 
+    - Click **Flash Firmware** and select the .bin file you downloaded earlier.  The firmware will flash, the device will disconnect, and it will no longer be visible in the legacy software.  
+    - Open **Invictus HOTAS Configurator**.  If successful, the device will now appear there.
+
+
+
+
 
