@@ -1,36 +1,32 @@
-Welcome to the Invictus HOTAS Configurator Wiki.
+# Invictus HOTAS Configurator Wiki
+
+Welcome to the Invictus HOTAS Configurator Wiki.  
 This software is the official configuration utility for all Invictus Cockpit Systems HOTAS and flight control products.
 
 The Configurator allows you to:
 
 * Flash new firmware onto Invictus devices
-
 * Calibrate and tune axes
-
 * Map physical buttons to logical functions
-
-* Easily setup and program your device with preset features
-
-* Adjust force values between authentic representation of the F-16 FLCS and more comfortable values for sim flying.
-
+* Select your board, grip, and simulator with simple dropdowns
+* Adjust force values between authentic F-16 FLCS representation and more comfortable sim values
 * Enable advanced and developer-only features
+
+---
 
 ## Getting Started
 
 📥 [Download the latest release](https://github.com/invictuscockpits/HOTASConfigurator/releases)
 
 * Install the Configurator
-
 * Plug in your Invictus HOTAS device via USB
+* The Configurator will automatically read the current settings on startup
 
-* The Configurator will automatically read the current configuration on startup
-
+---
 
 ## Notes
 
-Firmware updates are flashed directly from the Configurator — you don’t need separate tools in most cases.
-
-The Configurator is designed specifically for Invictus hardware. It is not a general-purpose joystick builder tool.
-
-For firmware source details, see [FreeJoy project](https://github.com/FreeJoy-Team/FreeJoy)
- which this software is originally based on.
+- **Firmware requirement**: Invictus HOTAS Configurator requires firmware **v2.1.1 or later**.  
+- Firmware updates are flashed directly from the Configurator — no separate tools are needed in most cases.  
+- The Configurator is designed specifically for Invictus hardware. It is **not** a general-purpose joystick builder tool.  
+- For open-source firmware reference, see the [FreeJoy project](https://github.com/FreeJoy-Team/FreeJoy).
