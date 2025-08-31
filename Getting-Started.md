@@ -1,5 +1,3 @@
-# Getting Started
-
 This page explains the initial setup of your device using the Invictus HOTAS Configurator.  
 These dropdowns and buttons define which hardware you’re configuring, how it maps to your simulator, and how settings are read/written.
 
