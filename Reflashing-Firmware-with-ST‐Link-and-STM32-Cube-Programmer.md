@@ -10,7 +10,7 @@ If your device becomes unresponsive or cannot be flashed via USB, you can recove
    [ST-Link Programmer](https://www.amazon.com/dp/B07SQV6VLZ?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1)
     - This is the one I use, but any ST-Link V2 will work.
 
-2. **Pogo-Pin Clamp** (for connecting to the SWD pads on the device) **If you have a four pin header on your device, you do not need this.**
+2. **Pogo-Pin Clamp** (*If you have a four pin header on your device, you do not need this.*)
 
    [Pogo-Pin Clamp](https://www.amazon.com/dp/B0DBT62LJT?ref_=ppx_hzod_title_dt_b_fed_asin_title_0_1)
     - This is the one I use, but any four pin version with a 2.54mm pitch will work.
