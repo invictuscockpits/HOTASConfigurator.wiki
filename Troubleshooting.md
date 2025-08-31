@@ -1,5 +1,3 @@
-# Troubleshooting
-
 This page covers common issues with the **Invictus HOTAS Configurator** and how to fix them.
 
 ---
