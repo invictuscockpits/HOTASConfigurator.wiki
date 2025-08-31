@@ -1,5 +1,3 @@
-# Configurator Guide
-
 This page is an overview of the tabs and options in the Invictus HOTAS Configurator.
 
 ---
