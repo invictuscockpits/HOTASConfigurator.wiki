@@ -1,4 +1,3 @@
-# Axes Curves Tab
 
 **Full disclosure, I do not use this tab at all and had ChatGPT write this wiki page.  If it is wrong, report an issue and I will correct it.**  
 
