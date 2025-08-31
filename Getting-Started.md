@@ -1,72 +1,74 @@
-This page explains the initial setup of your device using the Invictus HOTAS Configurator.  
-These dropdowns and buttons define which hardware you’re configuring, how it maps to your simulator, and how settings are read/written.
+# Getting Started
+
+This page explains the **left-side dropdowns and buttons** in the Invictus HOTAS Configurator.  
+These define which hardware you’re configuring, how it maps to your simulator, and how settings are read/written.
 
 ---
 
 ## 🖥️ Board Selection (Gen 1–3, Gen 4)
-- This dropdown tells the Configurator which Invictus control board you are using. Click the green information icon to help you determine which you have. 
-- **Gen 1–3**:  All of these work the same way, so there is no need to differentiate between them. 
-- **Gen 4**: The newest generation of VFT control board uses different pin mapping, a new ADC, and has some additional quality of life improvements.
-- This choice automatically populates pin mapping, ADC information, and other important settings.  
-
+- Selects which Invictus control board you are using.  
+- **Gen 1–3**: Legacy Invictus SSC / VFT boards. All work the same way.  
+- **Gen 4**: Current generation with improved ADC resolution, pin mapping, and quality-of-life features.  
+- Choosing the correct board ensures pins, ADC resolution, and internal limits are set correctly.
 
 ---
 
 ## ✋ Grip Selection
 - Select which grip (joystick handle) is attached to your base.  
-- Available grips include:
+- Supported grips include:
   - **Invictus Viper**
   - **Thrustmaster® Warthog**
   - **Thrustmaster® Cougar**
-  - **Tianhang 26 button**
-  - **Tianhang 30 button**
-- The selected grip profile loads:
-  - The correct **logical button map** (so each button is named correctly in the UI).
-  - The correct **shift register configuration** (button count and type).
+  - **Tianhang Grip (26-button)**
+  - **Tianhang Grip (30-button)**
 
+> ⚠️ **Note:** Tianhang offers two grips (26-button and 30-button).  
+> These grips do **not** map the same way.  
+> Be sure to select the correct Tianhang Grip profile in the dropdown to ensure buttons are labeled and function correctly.
+
+- Grip selection automatically loads:
+  - The correct **logical button map** (so button names match your hardware)  
+  - The correct **shift register setup** (button count and type)
 
 ---
 
-## 🎮 Sim Selection
-- Choose which simulator you are setting up for:
+## 🎮 Simulator Selection
+- Choose which simulator you are configuring for:
   - **DCS World**
   - **Falcon BMS**
-  - **MSFS** (and others, if added later)
-- Why it matters:
-  - Some simulators (like Falcon BMS) only support **one POV hat**.  
-    → The Configurator automatically **remaps POV2–POV4** to normal buttons in this case.  
-  - Other sims (like DCS and MSFS) keep the original grip-defined POV functions.
-- This lets you have **one grip profile** but adapt it automatically to multiple simulators.
+  - **MSFS** (and others as added)
+
+Why it matters:
+- **Falcon BMS** only supports one POV hat. The Configurator automatically remaps POV2–POV4 to normal buttons in this case.  
+- **DCS World** and **MSFS** retain full POV functionality.  
+
+This allows one grip profile to adapt automatically to multiple sims.
 
 ---
 
 ## 📥 Read Settings from Device
-- **Reads the current settings** from the hardware.  
+- Reads the **current settings** from your Invictus device.  
 - Populates the Configurator with the values stored on your device.  
-- Use this **before making changes**, to ensure you’re editing your actual settings and not just the default configurator values.
+- Always use this before making changes.
 
-⚠️ If you skip reading from the device, you might overwrite calibration settings with defaults.
+⚠️ If you skip this step, you may overwrite calibration and factory values with defaults.
 
 ---
 
 ## 📤 Write Settings to Device
-- **Sends the settings from the GUI into the device**.  
-- Applies all changes you’ve made in the Configurator.  
-- Once written, the device will begin using the new settings immediately.  
-- Always check that calibration, grip profile, and sim selection are correct **before writing**.
+- Sends the settings from the GUI to the device.  
+- Applies all changes immediately.  
+- Use only after verifying board, grip, sim, and calibration selections.
 
 ---
 
-## 💾 Config Workflow
-A typical safe workflow is:
-1. Plug in your device.  
-2. **Read from Device**.  
-3. Select **Board, Grip, and Sim**.  
-4. **Write to Device** to save changes.  
-
-I've really tried to make this as simple as possible.
-
+## 💾 Safe Workflow
+1. Plug in your device  
+2. **Read Settings from Device**  
+3. Select **Board, Grip, and Sim**  
+4. Make adjustments if needed  
+5. **Write Settings to Device**
 
 ---
 
-👉 Next: see [Configurator Guide](Configurator-Guide) for detailed breakdowns of each tab (Pins, Buttons, Axes, etc.).
+👉 Next: see [Overview](Overview) for a walkthrough of each settings tab (Pins, Buttons, Axes, LEDs, Advanced, Developer).
