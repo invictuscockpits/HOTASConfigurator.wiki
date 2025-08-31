@@ -25,28 +25,6 @@ The Configurator allows you to:
 
 * The Configurator will automatically read the current configuration on startup
 
-## Main Features
-
-* Pin Config – Assign functions to each microcontroller pin (default boards: Blue Pill, Controller Lite)
-
-* Button Config – Map physical inputs to logical joystick buttons
-
-* Axes Config – Calibrate axes, apply filters, deadband, and curves
-
-* Axes Curves – Shape output response with customizable curve points
-
-* Advanced Settings – Language, themes, font size, updater, About page
-
-
-## Guides
-
-* Getting Started
-
-* Configurator Guide
-
-* Advanced & Developer Features
-
-* Troubleshooting
 
 ## Notes
 
