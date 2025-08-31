@@ -1,8 +1,9 @@
-The **Developer Mode** tab is a hidden section of the Invictus HOTAS Configurator.  
-It is intended for factory use and advanced users only.  
+# Developer Mode
 
-⚠️ **Warning:** Misuse of Developer Mode can permanently change device calibration data.  
-Most users should **never** need to access this tab.  If your device was shipped prior to 8/15/2025, or you purchase a control board separately from your device, you **may** want to set your own force anchors since you did not have them from the factory.  If so, carefully follow these instructions.  If you mess up, we can fix it, but it will likely require you to ship your device back to us at your expense.  This is not covered under any warranty.
+The **Developer Mode** tab is a hidden section of the Invictus HOTAS Configurator.  
+It is intended only for factory use and advanced users.  
+
+⚠️ **Warning:** Misuse of Developer Mode can permanently change calibration data. Most users should never need to access this tab.
 
 ---
 
@@ -14,82 +15,81 @@ Most users should **never** need to access this tab.  If your device was shipped
 
 ## 🏷️ Factory Force Anchors
 
-Force anchors are **baseline calibration values** stored in a special protected flash page on the device.  
-They represent the **raw axis values** (ADC counts) that correspond to specific physical force levels on the stick.  
+Force anchors are **baseline calibration values** stored in a protected flash page on the device.  
+They represent the **raw axis values (ADC counts)** that correspond to specific physical force levels on the stick.  
 
-- Anchors are **not** overwritten when you flash firmware.  
-- Anchors are **persistent** across updates and settings changes.  
-- Anchors ensure every axis has a **known reference point** for proper force scaling.
-- You can choose different calibration values to experiment, but the anchors can be used to restore the true force values at any time.  
+- Anchors are **not erased** when firmware is updated.  
+- Anchors are **persistent** across all settings changes.  
+- Anchors ensure every axis has a **known reference point** for proper force scaling.  
+- You can experiment with alternate anchors, but factory-set anchors are always the reference.  
 
 ---
 
-## Devices with Factory Set Force Anchors
+## Devices with Factory-Set Anchors
+- All Invictus HOTAS devices shipped **after 8/15/2025** include **factory-set force anchors**.  
+- These are measured using calibrated equipment and should never be changed unless directed by Invictus support.  
 
-- All Invictus HOTAS devices shipped **after 8/15/2025** include **pre-written factory force anchors**.  
-- These values are determined with calibrated test equipment at the factory.  
-- **You should never modify anchors on shipped devices** unless specifically instructed by Invictus support.  
+> ⚠️ If you overwrite or lock factory anchors, you cannot restore them without returning the device for service. This is not covered under warranty.
 
 ---
 
 ## ✋ Anchor Actions
+The Developer tab provides three anchor-related actions:
 
-The Developer tab has three buttons:
-
-- **Read Anchors** – Reads the current factory anchors from the device and displays them.  
-- **Write Anchors** – Overwrites the factory anchors with the values currently set in the Developer tab.  
-- **Lock Anchors** – **Permanently seals the anchors.**  
-  - Once locked, anchors cannot be changed or unlocked.  
-  - ⚠️ Only press this if you are **absolutely certain** the values are correct.  
-  - Do not lock unless you have verified with accurate measurements.
+- **Read Anchors** – Displays the current factory anchors stored on the device.  
+- **Write Anchors** – Replaces existing anchors with the values you enter in Developer Mode.  
+- **Lock Anchors** – Permanently seals the anchors.  
+  - Once locked, anchors cannot be modified or unlocked.  
+  - ⚠️ Only lock anchors if you are **absolutely certain** they are correct.  
+  - Locking should only be performed with accurate, verified measurements.
 
 ---
 
 ## 🧮 Determining Force Anchor Values
+If your device shipped **before 8/15/2025**, anchors may not be present. You can set your own values.
 
-If you have a device that was shipped prior to 8/15/2025, you may want to add force anchors to your device.  Anchors correspond to the **raw axis values** measured at specific percentages of maximum stick force:
+Anchors correspond to raw ADC values measured at specific percentages of maximum stick force:
 
-- **100%** (full rated lbf)  
-- **75%** (approx. ¾ rated lbf)  
-- **50%** (approx. ½ rated lbf)  
+- **100%** = full rated force  
+- **75%** = approximately ¾ force  
+- **50%** = approximately ½ force  
 
-For each direction:
+Force levels by direction:
 - **Roll Left / Right** – 17 lbf  
 - **Pitch Down** – 17 lbf  
-- **Pitch Up [Digital FLCS (Block 40/42 or later)]** – 25 lbf  
-- **Pitch Up [Analog FLCS (Block 30/32 or earlier)]** – 40 lbf  
+- **Pitch Up (Digital FLCS, Block 40/42+)** – 25 lbf  
+- **Pitch Up (Analog FLCS, Block 30/32-)** – 40 lbf  
 
 ---
 
 ### Method 1: Using a Force Gauge (Recommended)
-1. Attach a calibrated force gauge to the stick just below the bottom of the trigger.  
-2. Apply exactly 50%, 75%, and 100% of the rated force in each direction.  
-3. Record the raw axis values shown on the gray bar of the corresponding axis in the Axes Config Tab.  
-4. Enter these values into the Developer tab and **Write Anchors**.  
-5. Once verified, you may choose to **Lock Anchors**, but again it is permanent and cannot be changed or unlocked, so make sure it works perfectly before doing that.
+1. Attach a calibrated force gauge to the stick just below the trigger.  
+2. Apply 50%, 75%, and 100% of the rated force in each direction.  
+3. Record the raw values shown on the gray bar in the **Axes Settings** tab.  
+4. Enter these values into Developer Mode and click **Write Anchors**.  
+5. Once verified, you may choose to **Lock Anchors**.  
+   - ⚠️ This is permanent — do not lock until you are certain the anchors are correct.
 
 ---
 
 ### Method 2: Estimation (No Gauge Available)
 If you don’t have a force gauge:
-1. Apply force to the stick in each direction that you want to represent the maximum force for that direction.  
-   - Record this as the **100% value**.  
-2.  Do it again, this time, estimating half and three-quarter force deflections for **50%** and **75% values**.  
-   - These do not need to be exact but should reflect a reasonable progression.  
-3. The system will interpolate between these points.  
+1. Deflect the stick to what you want to represent as the maximum (100%) force. Record this raw value.  
+2. Estimate halfway and three-quarter deflections for 50% and 75% values.  
+3. Enter these values into Developer Mode.  
 
-⚠️ Note: Estimated values may reduce accuracy of force scaling. This should only be used if proper equipment is not available.
+⚠️ Estimated anchors reduce accuracy. Use only if proper equipment is not available.
 
 ---
 
 ## ✅ Best Practices
-- **Do not change anchors** on production devices shipped after 8/15/2025 unless instructed.  
-- Always **Read Anchors** before attempting changes.  
-- **Never press Lock** unless:
+- **Do not modify anchors** on devices shipped after 8/15/2025.  
+- Always **Read Anchors** before writing.  
+- Never press **Lock Anchors** unless:
   - You have confirmed accurate values with a force gauge, or  
-  - You are Invictus factory staff finalizing calibration.  
-- Treat anchors as **permanent factory calibration** for your device.
+  - You are Invictus staff finalizing calibration.  
+- Treat anchors as **permanent factory calibration** for your device.  
 
 ---
 
-👉 If you believe your anchors are incorrect, contact [Invictus Cockpit Systems support](https://invictuscockpits.com) before making changes.
+👉 If you believe your anchors are incorrect, contact [Invictus Cockpit Systems Support](https://invictuscockpits.com) before making any changes.
