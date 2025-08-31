@@ -1,5 +1,3 @@
-# Invictus HOTAS Configurator
-
 Welcome to the Invictus HOTAS Configurator Wiki.
 This software is the official configuration utility for all Invictus Cockpit Systems HOTAS and flight control products.
 
