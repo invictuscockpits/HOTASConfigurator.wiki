@@ -1,68 +1,63 @@
+# Axes Curves
 
-**Full disclosure, I do not use this tab at all and had ChatGPT write this wiki page.  If it is wrong, report an issue and I will correct it.**  
-
-The **Axes Curves** tab allows you to adjust how raw axis input values are translated into output values seen by Windows and simulators.  
-This is where you fine-tune response curves for pitch, roll, throttle, rudder, and sliders.
+The **Axes Curves** tab lets you reshape how raw input values are translated into output values seen by Windows and simulators.  
+This is useful for fine-tuning control feel, especially near the stick center or throttle detents.
 
 ---
 
 ## Overview
-- Each axis has an **11-point curve**.  
-- Points are spaced evenly across the input range (0–100%).  
-- You can drag points up/down to reshape the response.  
-- Curves are saved per-axis in the device configuration.
+- Each axis uses an **11-point curve**.  
+- Points are evenly spaced across the input range (0–100%).  
+- Curves are stored per-axis in device settings.
 
 ---
 
 ## Editing Curves
-### How to adjust
-1. Move an axis to select it.
-2. Use the mouse to drag curve points, or type values directly into the point list.
-3. Save to device to apply changes.
 
-### Default curve
-- Linear: output matches input (straight 45° line).
+### How to Adjust
+1. Select the axis you want to edit.  
+2. Drag points with the mouse or enter values manually.  
+3. Click **Write Settings to Device** to save.
 
-### Example shapes
-- **Exponential** – shallow near center, steep near edges (useful for sticks: finer aim control).  
-- **S-curve** – shallow at both ends, steeper mid-travel (useful for throttles: more control at idle and full power).  
-- **Inverted** – flips response if axis is inverted.
+### Default Curve
+- Linear: input matches output (straight diagonal line).  
 
----
-
-## Options per Axis
-- **Enable/Disable Axis Curve** – toggle whether shaping applies.
-- **Reset Curve** – restore to linear default.
-- **Output Preview** – live bar shows current axis position with the curve applied.
+### Example Curves
+- **Exponential** – shallow near center, steeper at edges (finer aim control).  
+- **S-curve** – shallow at ends, steeper mid-travel (throttles, pedals).  
+- **Inverted** – flips output if axis is inverted.  
 
 ---
 
-## Interaction with Axes Config
-- Calibration values (Min, Center, Max) from the **Axes Config** tab are applied first.  
-- The curve reshapes the normalized axis after calibration.  
-- Deadband and filtering are also applied before the curve.
+## Options Per Axis
+- **Enable/Disable Curve** – toggle shaping on or off.  
+- **Reset Curve** – restore linear default.  
+- **Output Preview** – shows live position with curve applied.
 
-⚠️ Important: Always calibrate first in **Axes Config**, then adjust curves.
+---
+
+## Interaction with Axes Settings
+- **Calibration (Min/Center/Max)** is applied first.  
+- **Filters and Deadband** are applied before the curve.  
+- The curve shapes the normalized value after calibration and filtering.
+
+⚠️ Always calibrate axes first in **Axes Settings**, then adjust curves.
 
 ---
 
 ## Use Cases
-- **Flight Stick (Pitch/Roll)**:  
-  Add exponential curve for smoother control near center.
-- **Throttle**:  
-  Add an S-curve to give fine control near idle and max while keeping rapid mid-range.
-- **Rudder Pedals**:  
-  Keep mostly linear, maybe a small deadband curve around center.
-- **Trim Wheel / Sliders**:  
-  Use linear or slightly softened curve for predictable trim steps.
+- **Flight Stick (Pitch/Roll)**: Add exponential for smoother control around center.  
+- **Throttle**: Add S-curve for fine control near idle and max, with quick response mid-range.  
+- **Rudder Pedals**: Mostly linear, maybe small deadband at center.  
+
 
 ---
 
 ## Tips
-- Keep adjustments small. Large jumps between points can cause abrupt output steps.
-- Use the live preview to confirm smooth travel.
-
+- Make small changes; large jumps cause abrupt outputs.  
+- Use Output Preview to confirm smooth travel.  
+- Save multiple `.cfg` files with different curves (e.g., “Precision” vs “Arcade”) for quick switching.
 
 ---
 
-👉 Next: see [Axes Config](Axes-Config) for calibration, filters, and deadband setup before curves.
+👉 Next: see [Axes Settings](Axes-Config) for calibration, filters, and deadband before applying curves.
