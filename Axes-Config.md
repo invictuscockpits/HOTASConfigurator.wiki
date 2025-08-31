@@ -1,4 +1,3 @@
-# Axes Config Tab
 
 The **Axes Config** tab allows you to calibrate, tune, and customize each axis on your Invictus HOTAS device.  
 This page documents every option available and explains what it does.
