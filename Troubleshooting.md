@@ -23,6 +23,7 @@ If still not detected:
   - Unplug and reconnect the USB cable.  
   - Increase the **USB Exchange Period** in **Advanced Settings** (default = 5 ms).  
   - Close other applications that may capture joystick input.  
+  - This is an annoyance with the GUI, but it does not actually affect the performance of the joystick.  If you cannot resolve it, just ignore it as it does not cause any issues when actually flying.  It is a software issue with the configurator that only affects certain boards.  I have not been able to track it down. 
 
 ---
 
