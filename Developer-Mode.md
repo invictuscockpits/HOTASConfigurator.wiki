@@ -1,3 +1,6 @@
+<img src="https://github.com/user-attachments/assets/d0188479-0202-4b78-a5e4-3c55c6b37e7a" width="1200">
+
+
 # Developer Mode
 
 The **Developer Mode** tab is a hidden section of the Invictus HOTAS Configurator.  
@@ -65,18 +68,17 @@ Force levels by direction:
 ### Method 1: Using a Force Gauge (Recommended)
 1. Attach a calibrated force gauge to the stick just below the trigger.  
 2. Apply 50%, 75%, and 100% of the rated force in each direction.  
-3. Record the raw values shown on the gray bar in the **Axes Settings** tab.  
-4. Enter these values into Developer Mode and click **Write Anchors**.  
-5. Once verified, you may choose to **Lock Anchors**.  
-   - ⚠️ This is permanent — do not lock until you are certain the anchors are correct.
+3. Click **Set Anchor** next to the appropriate box corresponding to axis you are working on.    
+4. Once verified, you may choose to **Lock Anchors**.  
+   - ⚠️ This is permanent — do not lock until you are certain the anchors are correct.  It only prevents you from changing it wile in developer mode.  You may not want to do this so you can change them later.
 
 ---
 
 ### Method 2: Estimation (No Gauge Available)
 If you don’t have a force gauge:
-1. Deflect the stick to what you want to represent as the maximum (100%) force. Record this raw value.  
+1. Deflect the stick to what you want to represent as the maximum (100%) force. Click **Set Anchor**.  
 2. Estimate halfway and three-quarter deflections for 50% and 75% values.  
-3. Enter these values into Developer Mode.  
+  
 
 ⚠️ Estimated anchors reduce accuracy. Use only if proper equipment is not available.
 
