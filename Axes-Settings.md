@@ -1,3 +1,4 @@
+<img src="https://github.com/user-attachments/assets/6075a8ff-14d9-410f-a82d-dd931e4c34b9" width="1200">
 
 # Axes Settings
 
@@ -8,7 +9,7 @@ This page explains every option and what it does.
 
 ## Axis List
 - Up to **8 axes** are supported: X, Y, Z, Rx, Ry, Rz, Slider 1, Slider 2.  
-- Each axis has its own settings panel. Only the axes supported by your board and grip are displayed.
+- Each axis has its own settings panel. Only the axes supported by your board and grip are displayed.  If for some reason too many are showing, you can check the hide buttons at the bottom of the window to hide individual axes.  
 
 ---
 
@@ -23,7 +24,7 @@ Typical force levels:
 - **Roll (X)**: Min = full roll left (~17 lbf), Max = full roll right (~17 lbf)  
 - **Pitch (Y)**: Down = 17 lbf, Up = 25 lbf (digital FLCS) or 40 lbf (analog FLCS)  
 
-⚠️ **Tip:** Use **Start Calibrate → move through full travel → Stop & Save** to auto-fill these values.  
+⚠️ **Tip:** Use **Start Calibrate → push/pull in both directions with the amount of fore you want to represent full deflection → Stop & Save** to auto-fill these values.  
 For more precision, you can enter values manually by noting the **Raw Value** (gray bar) at each force level.
 
 ---
@@ -53,7 +54,7 @@ This is especially important on the pitch axis, since up and down forces differ.
 
 ### **Filter**
 - Smooths noisy input.  
-- Levels: **Off, 1–7** (higher = more smoothing, more lag).  
+- Levels: **Off, 1–7** (higher = smoother but slower).  
 
 Note: Strain gauges are very sensitive. Filtering can reduce jitter, but at the expense of responsiveness.  
 Use sparingly — deadband is often a better choice.
@@ -61,7 +62,7 @@ Use sparingly — deadband is often a better choice.
 ### **Deadband**
 - Ignores small movements around center to eliminate jitter.  
 - Recommended starting value: **6–8**.  
-- Can be increased further with little impact on flying precision.
+- Can be increased further with little impact on flying precision. Continue to increase until you no longer see the output (green) axis jump sporadically.
 
 ### **Dynamic Jitter Control**
 - Automatically scales the deadband based on movement speed.  
@@ -80,13 +81,21 @@ Use sparingly — deadband is often a better choice.
   - **Equal** – button press when axis is centered  
 
 ### **Step Divider**
-- Scales the raw input before processing.  
-- Default = **50** (recommended).  
-- Lower = finer sensitivity; higher = coarser response.  
+- This reduces the resolution of the axis by dividing the raw sensor counts into larger “steps.”
+Example: if the divider is set to 2, the axis reports every 2nd count; if set to 4, it reports every 4th. This effectively coarsens the resolution, which can make the axis less sensitive but smoother in some use cases.
+- Default = **50** (recommended). 
 
 ### **Prescaler**
-- Multiplies axis output.  
+- This speeds or slows the sampling/update rate of the axis. Instead of processing every raw reading from the ADC, the firmware skips a number of samples according to the prescaler value. The result is fewer updates per second to the host, which reduces noise and load but also lowers responsiveness. 
 - Default = **100** (recommended).  
+
+
+👉 **In layman’s terms**: 
+
+- **Step-Divider**: How fine the “ruler” is for your axis.
+
+- **Prescaler**:How often you check that ruler.
+
 
 ### **Resolution**
 - Determines bit-depth of axis reporting.  
@@ -131,11 +140,6 @@ Use sparingly — deadband is often a better choice.
 
 ---
 
-## Axis Curves (Linked Feature)
-- Each axis can use an **11-point curve** to reshape output.  
-- Editing curves is done in the **Axes Curves** tab.  
-- Stored values are visible in Axes Settings but adjusted in the Curves tab.
 
----
 
 👉 Next: see [Axes Curves](Axes-Curves) for more on shaping response.
