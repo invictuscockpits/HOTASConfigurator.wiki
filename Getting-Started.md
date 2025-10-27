@@ -63,11 +63,17 @@ This allows one grip profile to adapt automatically to multiple sims.
 ---
 
 ## 💾 Safe Workflow
-1. Plug in your device  
-2. **Read Settings from Device**  
-3. Select **Board, Grip, and Sim**  
-4. Make adjustments if needed  
+1. Plug in your device
+2. **Read Settings from Device**
+3. Select **Board, Grip, and Sim**
+4. Make adjustments if needed
 5. **Write Settings to Device**
+
+---
+
+## 📖 Getting Help
+
+The **Visit Wiki** button (green text, below the Board dropdown) provides quick access to this documentation directly from the Configurator.
 
 ---
 

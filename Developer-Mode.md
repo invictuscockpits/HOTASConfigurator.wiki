@@ -39,12 +39,39 @@ They represent the **raw axis values (ADC counts)** that correspond to specific 
 ## ✋ Anchor Actions
 The Developer tab provides three anchor-related actions:
 
-- **Read Anchors** – Displays the current factory anchors stored on the device.  
-- **Write Anchors** – Replaces existing anchors with the values you enter in Developer Mode.  
-- **Lock Anchors** – Permanently seals the anchors.  
-  - Once locked, anchors cannot be modified or unlocked.  
-  - ⚠️ Only lock anchors if you are **absolutely certain** they are correct.  
+- **Read Anchors** – Displays the current factory anchors stored on the device.
+- **Write Anchors** – Replaces existing anchors with the values you enter in Developer Mode.
+- **Lock Anchors** – Seals the anchors to prevent accidental modification.
+  - Locked anchors cannot be modified until unlocked.
+  - ⚠️ Only lock anchors if you are confident they are correct.
   - Locking should only be performed with accurate, verified measurements.
+- **Unlock Anchors** – Removes the lock, allowing anchors to be modified again.
+  - Use with caution; only unlock if you need to correct or recalibrate anchors.
+- **Export Anchors** – Saves the current anchors to a JSON file.
+  - ⚠️ **CRITICAL:** Anchors are unique to each individual device. Export them immediately after receiving a new device and store the file safely.
+  - This backup is essential for recovery if anchors are accidentally overwritten or corrupted.
+  - The exported file includes all anchor triplets (100%, 75%, 50% for each direction).
+- **Import Anchors** – Loads anchors from a previously exported JSON file.
+  - Allows restoring your device's backed-up anchors if they were lost or modified.
+  - After importing, you must click **Write Anchors** to save them to the device.
+  - ⚠️ Only import anchors that were originally exported from the same device.
+
+---
+
+## 📋 Device Information
+
+The Developer tab also allows you to read and write **Device Info**, which includes:
+- **Serial Number** – Unique identifier for your device
+- **Model Number** – Product model designation
+- **Manufacture Date** – Date of manufacture (YYYY-MM-DD format)
+
+### Device Info Actions
+- **Read Device Info** – Displays the current device information stored on the device.
+- **Write Device Info** – Updates the device information with new values.
+  - This information is stored in protected flash memory.
+  - ⚠️ Only modify if you are Invictus staff or directed by support.
+
+Device info is persistent and not erased during firmware updates.
 
 ---
 
@@ -66,31 +93,65 @@ Force levels by direction:
 ---
 
 ### Method 1: Using a Force Gauge (Recommended)
-1. Attach a calibrated force gauge to the stick just below the trigger.  
-2. Apply 50%, 75%, and 100% of the rated force in each direction.  
-3. Click **Set Anchor** next to the appropriate box corresponding to axis you are working on.    
-4. Once verified, you may choose to **Lock Anchors**.  
-   - ⚠️ This is permanent — do not lock until you are certain the anchors are correct.  It only prevents you from changing it wile in developer mode.  You may not want to do this so you can change them later.
+1. **Export Anchors** first to create a backup of any existing calibration.
+2. Attach a calibrated force gauge to the stick just below the trigger.
+3. Apply 50%, 75%, and 100% of the rated force in each direction.
+4. Click **Set Anchor** next to the appropriate box corresponding to axis you are working on.
+5. Once verified, **Export Anchors** again to save your new calibration.
+6. You may choose to **Lock Anchors** to prevent accidental changes.
+   - Locked anchors can be unlocked later if needed using **Unlock Anchors**.
+   - Locking provides protection but is reversible if you need to recalibrate.
 
 ---
 
 ### Method 2: Estimation (No Gauge Available)
-If you don’t have a force gauge:
-1. Deflect the stick to what you want to represent as the maximum (100%) force. Click **Set Anchor**.  
-2. Estimate halfway and three-quarter deflections for 50% and 75% values.  
-  
+If you don't have a force gauge:
+1. **Export Anchors** first to create a backup.
+2. Deflect the stick to what you want to represent as the maximum (100%) force. Click **Set Anchor**.
+3. Estimate halfway and three-quarter deflections for 50% and 75% values.
+4. **Export Anchors** again to save your estimated calibration.
 
 ⚠️ Estimated anchors reduce accuracy. Use only if proper equipment is not available.
 
 ---
 
+## 💾 Backup and Restore Workflow
+
+**For ALL devices (especially those shipped after 8/15/2025 with factory anchors):**
+
+### First-Time Setup
+1. Open Developer Mode (**Shift + D**)
+2. Click **Read Anchors** to load the factory calibration
+3. **Immediately click Export Anchors** and save the file with a descriptive name (e.g., `InvictusStick_SN12345_FactoryAnchors.json`)
+4. Store this file in multiple safe locations:
+   - Cloud storage (Google Drive, Dropbox, etc.)
+   - Local backup drive
+   - Email it to yourself
+
+⚠️ **This backup is irreplaceable.** Your device's anchors are unique and cannot be recreated without sending it back to Invictus for recalibration.
+
+### Restoring Lost Anchors
+If anchors are accidentally overwritten or corrupted:
+1. Click **Import Anchors** and select your backup file
+2. Review the loaded values in the Developer tab
+3. Click **Write Anchors** to apply them to the device
+4. Verify the anchors with **Read Anchors**
+5. Lock anchors to prevent future accidents
+
+---
+
 ## ✅ Best Practices
-- **Do not modify anchors** on devices shipped after 8/15/2025.  
-- Always **Read Anchors** before writing.  
-- Never press **Lock Anchors** unless:
-  - You have confirmed accurate values with a force gauge, or  
-  - You are Invictus staff finalizing calibration.  
-- Treat anchors as **permanent factory calibration** for your device.  
+- **IMMEDIATELY export anchors** when you first receive your device and save the file in a safe location (cloud storage, multiple backups).
+  - Force anchors are unique to your specific device and cannot be recreated without professional calibration equipment.
+- **Do not modify anchors** on devices shipped after 8/15/2025 unless absolutely necessary.
+- Always **Read Anchors** before writing.
+- **Export Anchors** before making any changes to create a backup.
+- Only **Lock Anchors** if:
+  - You have confirmed accurate values with a force gauge, or
+  - You are Invictus staff finalizing calibration.
+- Lock anchors to protect against accidental changes; you can unlock them if recalibration is needed.
+- When **Importing Anchors**, only use files that were exported from the same device.
+- Treat anchors as **factory calibration** unique to your device — they cannot be transferred between devices.  
 
 ---
 

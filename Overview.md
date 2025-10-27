@@ -47,7 +47,7 @@ When Falcon BMS is selected from the **Simulator dropdown**, POV2–POV4 are aut
 If your device shipped **after 8/15/2025**, these values are preloaded from factory anchors and cannot normally be deleted.  
 Devices shipped earlier may require you to set values manually.  
 
-See the [Axes Settings](Axes-Config) page for full details.
+See the [Axes Settings](Axes-Settings) page for full details.
 
 ---
 
@@ -61,19 +61,22 @@ See the [Axes Curves](Axes-Curves) page for details.
 ---
 
 ## ⚙️ Advanced Settings
-- Change **language** (English, Russian, Chinese, German).  
-- Switch between **dark/light theme**.  
-- Adjust **font size**.  
-- **Check for Updates** – retrieves latest GUI and firmware releases.  
+- Change **language** (English, Russian, Chinese, German).
+  - All UI elements, including firmware version, buttons, and developer features, translate correctly.
+- Switch between **dark/light theme**.
+- Adjust **font size**.
+- **Check for Updates** – retrieves latest GUI and firmware releases.
+- **Firmware Flasher** – update device firmware directly from the Configurator.
 - **About Page** – shows version, source links, and Invictus website.
 
 ---
 
 ## 🛠️ Developer Mode
 *(Hidden; for advanced use only)*  
-- Enable by pressing **Shift + D**.  
-- Adds the **Developer tab**, where you can:  
-  - Read, write, and lock **Factory Force Anchors** (protected calibration data stored in flash).  
-  - View diagnostic logs and debug data.  
+- Enable by pressing **Shift + D**.
+- Adds the **Developer tab**, where you can:
+  - Read, write, lock, and unlock **Factory Force Anchors** (protected calibration data stored in flash).
+  - Read and write **Device Info** (serial number, model number, manufacture date).
+  - View diagnostic logs and debug data.
 
-> ⚠️ The **Lock Anchors** button should not be used unless you are certain values are final. Locked anchors cannot be undone without reflashing the device and losing factory calibration.
+> ⚠️ Force anchors should only be modified if you have proper calibration equipment or are directed by Invictus support.

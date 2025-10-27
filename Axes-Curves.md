@@ -60,4 +60,4 @@ This is useful for fine-tuning control feel, especially near the stick center or
 
 ---
 
-👉 Next: see [Axes Settings](Axes-Config) for calibration, filters, and deadband before applying curves.
+👉 Next: see [Axes Settings](Axes-Settings) for calibration, filters, and deadband before applying curves.

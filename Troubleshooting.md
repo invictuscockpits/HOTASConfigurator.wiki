@@ -75,7 +75,7 @@ If your device has firmware older than v2.1.1, it is not supported by the curren
 
 To update:  
 1. Download the [Legacy Invictus VFT Configurator](https://invictuscockpits.com/pages/invictus-vft-configurator-software).  
-2. Download the [Latest Firmware Release](https://github.com/invictuscockpits/HOTASFirmware/releases/latest) (you will need the `.bin` file).  
+2. Download the [Latest Firmware Release](https://github.com/invictuscockpits/invictus-ssc-firmware/releases/latest) (you will need the `.bin` file).  
 3. In the legacy Configurator:  
    - Enter **Flasher Mode**.  
    - Select the `.bin` file and flash firmware.  

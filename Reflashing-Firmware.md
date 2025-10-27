@@ -56,7 +56,7 @@ If your device becomes unresponsive or cannot be updated via USB, you can recove
 ---
 
 ## 📂 Flashing the Bootloader
-1. In the same tab, click **Browse** and select:  invictusbootloader.hex (Available in the [latest firmware release](https://github.com/invictuscockpits/HOTASFirmware/releases/latest))  
+1. In the same tab, click **Browse** and select:  invictusbootloader.hex (Available in the [latest firmware release](https://github.com/invictuscockpits/invictus-ssc-firmware/releases/latest))  
 2. Ensure **Verify programming** is checked.  
 3. Press **Start Programming**.  
 - The bootloader is written to the device.  
@@ -72,7 +72,7 @@ Steps:
 2. Connect the device to your PC via USB.  
 3. The device will automatically enter **Flasher Mode**.  
 4. Open the Invictus HOTAS Configurator, go to **Advanced Settings**, and select **Flash Firmware**.  
-5. Choose the `.bin` firmware file from the [latest firmware release](https://github.com/invictuscockpits/HOTASFirmware/releases/latest).  
+5. Choose the `.bin` firmware file from the [latest firmware release](https://github.com/invictuscockpits/invictus-ssc-firmware/releases/latest).  
 
 This process ensures:
 - The bootloader is working correctly.  
