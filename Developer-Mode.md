@@ -37,23 +37,23 @@ They represent the **raw axis values (ADC counts)** that correspond to specific 
 ---
 
 ## ✋ Anchor Actions
-The Developer tab provides three anchor-related actions:
+The Developer tab provides anchor-related actions:
 
-- **Read Anchors** – Displays the current factory anchors stored on the device.
-- **Write Anchors** – Replaces existing anchors with the values you enter in Developer Mode.
-- **Lock Anchors** – Seals the anchors to prevent accidental modification.
+- **Read Force Anchors** – Displays the current factory anchors stored on the device.
+- **Write Force Anchors** – Replaces existing anchors with the values you enter in Developer Mode.
+- **Lock Force Anchors** – Seals the anchors to prevent accidental modification.
   - Locked anchors cannot be modified until unlocked.
   - ⚠️ Only lock anchors if you are confident they are correct.
   - Locking should only be performed with accurate, verified measurements.
-- **Unlock Anchors** – Removes the lock, allowing anchors to be modified again.
+- **Unlock Force Anchors** – Removes the lock, allowing anchors to be modified again.
   - Use with caution; only unlock if you need to correct or recalibrate anchors.
-- **Export Anchors** – Saves the current anchors to a JSON file.
+- **Export Force Anchors** – Saves the current anchors to a JSON file.
   - ⚠️ **CRITICAL:** Anchors are unique to each individual device. Export them immediately after receiving a new device and store the file safely.
   - This backup is essential for recovery if anchors are accidentally overwritten or corrupted.
   - The exported file includes all anchor triplets (100%, 75%, 50% for each direction).
-- **Import Anchors** – Loads anchors from a previously exported JSON file.
+- **Import Force Anchors** – Loads anchors from a previously exported JSON file.
   - Allows restoring your device's backed-up anchors if they were lost or modified.
-  - After importing, you must click **Write Anchors** to save them to the device.
+  - After importing, you must click **Write Force Anchors** to save them to the device.
   - ⚠️ Only import anchors that were originally exported from the same device.
 
 ---
@@ -69,9 +69,39 @@ The Developer tab also allows you to read and write **Device Info**, which inclu
 - **Read Device Info** – Displays the current device information stored on the device.
 - **Write Device Info** – Updates the device information with new values.
   - This information is stored in protected flash memory.
+  - After writing, the UI automatically refreshes to show the new values.
   - ⚠️ Only modify if you are Invictus staff or directed by support.
 
 Device info is persistent and not erased during firmware updates.
+
+---
+
+## 🔧 ADC PGA Settings
+
+The Developer tab includes controls for the **Programmable Gain Amplifier (PGA)** settings for Gen 4 boards with I²C ADC sensors (ADS1115).
+
+### What is PGA?
+The PGA adjusts the input voltage range that the ADC can measure. Higher gain settings provide finer resolution but measure a smaller voltage range.
+
+### PGA Gain Options
+- **PGA 1** – ±6.144V range (lowest resolution)
+- **PGA 2** – ±4.096V range
+- **PGA 4** – ±2.048V range
+- **PGA 8** – ±0.512V range (default for most axes)
+- **PGA 16** – ±0.256V range (highest resolution, smallest range)
+
+### Default Settings (Gen 4 Boards)
+- **Channel 0 (Roll/X-axis)**: PGA 8 (±0.512V)
+- **Channel 2 (Pitch/Y-axis)**: PGA 16 (±0.256V)
+
+These defaults are optimized for strain gauge load cells and provide the best balance of resolution and range.
+
+### PGA Actions
+- **Read PGA Settings** – Displays the current PGA configuration for each ADC channel.
+- **Write PGA Settings** – Updates the PGA values on the device.
+  - ⚠️ Incorrect PGA settings can cause axes to clip or lose precision.
+  - Only change if you are replacing sensors or directed by support.
+  - Default values work for all standard Invictus installations.
 
 ---
 
@@ -96,11 +126,29 @@ Force levels by direction:
 1. **Export Anchors** first to create a backup of any existing calibration.
 2. Attach a calibrated force gauge to the stick just below the trigger.
 3. Apply 50%, 75%, and 100% of the rated force in each direction.
-4. Click **Set Anchor** next to the appropriate box corresponding to axis you are working on.
+4. Click **Set** next to the appropriate box corresponding to the axis you are working on.
 5. Once verified, **Export Anchors** again to save your new calibration.
 6. You may choose to **Lock Anchors** to prevent accidental changes.
    - Locked anchors can be unlocked later if needed using **Unlock Anchors**.
    - Locking provides protection but is reversible if you need to recalibrate.
+
+#### ⌨️ Keyboard Shortcuts for Faster Calibration
+When working with high forces (up to 40 lbf), using the mouse can be difficult. The Developer tab includes keyboard shortcuts to streamline the calibration process:
+
+- **Period (.)** – Moves focus to the next **Set** button in sequence
+  - Order: Roll Left (100%, 75%, 50%) → Roll Right (100%, 75%, 50%) → Pitch Down (100%, 75%, 50%) → Pitch Up Digital (100%, 75%, 50%) → Pitch Up Analog (100%, 75%, 50%)
+  - The focused button will be highlighted in **bright green**
+- **Enter** – Activates the currently focused **Set** button
+  - Captures the current raw axis value and stores it in the corresponding anchor field
+
+**Recommended Workflow:**
+1. Press **Tab** or click the first **Set** button (Roll Left 100%) to give it focus
+2. Apply the target force with the force gauge
+3. Press **Enter** to capture the anchor value
+4. Press **Period (.)** to move to the next anchor
+5. Repeat steps 2-4 through all anchor points
+
+This allows you to perform the entire calibration sequence without taking your hand off the stick or trying to precisely aim the mouse while pulling with significant force.
 
 ---
 

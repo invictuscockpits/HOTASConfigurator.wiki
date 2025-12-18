@@ -26,11 +26,11 @@ This page provides an overview of the tabs and options in the Invictus HOTAS Con
 
 ---
 
-## 🎮 Button Settings
-- Maps **physical buttons** (wired to the grip or shift registers) to **logical joystick buttons** seen by Windows and simulators.  
-- Supports:  
-  - Normal buttons  
-  - POV hats (up to 4 POVs; Falcon BMS supports only one POV hat)  
+## 🎮 Buttons
+- Maps **physical buttons** (wired to the grip or shift registers) to **logical joystick buttons** seen by Windows and simulators.
+- Supports:
+  - Normal buttons
+  - POV hats (up to 4 POVs; Falcon BMS supports only one POV hat)
 
 When Falcon BMS is selected from the **Simulator dropdown**, POV2–POV4 are automatically remapped to normal buttons.
 
@@ -52,22 +52,38 @@ See the [Axes Settings](Axes-Settings) page for full details.
 ---
 
 ## 📈 Axes Curves
-- Allows shaping axis response with an **11-point curve**.  
-- Useful for fine-tuning stick response near center or throttle detents.  
+- Allows shaping axis response with an **11-point curve**.
+- Useful for fine-tuning stick response near center or throttle detents.
 - Typical use cases include exponential curves for pitch/roll and S-curves for throttles.
 
 See the [Axes Curves](Axes-Curves) page for details.
 
 ---
 
-## ⚙️ Advanced Settings
-- Change **language** (English, Russian, Chinese, German).
+## 🔢 Shift Registers
+- Configures external shift register chips for expanding button inputs.
+- Displays configuration for:
+  - **Latch, Clock, and Data pins** – Hardware connections for the shift register
+  - **Shift register type** – Type of chip being used
+  - **Registers count** – Number of chained shift registers
+  - **Button count** – Total buttons connected through shift registers
+
+> ⚠️ This tab is automatically populated when you select your grip from the dropdown. End-users should not normally need to modify these settings.
+
+Shift registers allow grip manufacturers to connect more buttons than would otherwise be possible with direct pin connections.
+
+---
+
+## ⚙️ Settings
+- Change **language** (English, Russian, Chinese, German, and more).
   - All UI elements, including firmware version, buttons, and developer features, translate correctly.
-- Switch between **dark/light theme**.
-- Adjust **font size**.
-- **Check for Updates** – retrieves latest GUI and firmware releases.
+- Adjust **font size** and **USB exchange rate**.
+- **Check for Software Updates** – retrieves latest GUI releases.
+- **Check for Firmware Update** – checks for latest device firmware.
 - **Firmware Flasher** – update device firmware directly from the Configurator.
+- **Restart Application** – restart the Configurator to apply changes.
 - **About Page** – shows version, source links, and Invictus website.
+- **Device Information** – displays model, serial number, manufacture date, and firmware version.
 
 ---
 

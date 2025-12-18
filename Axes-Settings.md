@@ -8,8 +8,32 @@ This page explains every option and what it does.
 ---
 
 ## Axis List
-- Up to **8 axes** are supported: X, Y, Z, Rx, Ry, Rz, Slider 1, Slider 2.  
-- Each axis has its own settings panel. Only the axes supported by your board and grip are displayed.  If for some reason too many are showing, you can check the hide buttons at the bottom of the window to hide individual axes.  
+- Up to **8 axes** are supported: X, Y, Z, Rx, Ry, Rz, Slider 1, Slider 2.
+- Each axis has its own settings panel. Only the axes supported by your board and grip are displayed. If for some reason too many are showing, you can check the hide buttons at the bottom of the window to hide individual axes.
+
+---
+
+## 🎛️ FLCS Mode and Force Scaling
+
+At the top of the Axes Settings tab, you'll find two important options for devices with force-sensing axes (strain gauges):
+
+### **FLCS Mode**
+Selects the F-16 flight control system variant your device should emulate:
+- **Analog FLCS** (Block 30/32-) – Earlier F-16 variants with 40 lbf maximum pitch-up force
+- **Digital FLCS** (Block 40/42+) – Newer F-16 variants with 25 lbf maximum pitch-up force
+
+This setting automatically adjusts the pitch-up axis calibration to match the selected FLCS mode.
+
+### **Proportional Force Scaling**
+Allows you to reduce the maximum force required across all axes:
+- **Full FLCS Force** (100%) – Authentic F-16 force levels
+  - Roll: 17 lbf
+  - Pitch Down: 17 lbf
+  - Pitch Up: 25 lbf (Digital) or 40 lbf (Analog)
+- **75% FLCS** – 75% of full force
+- **50% FLCS** – 50% of full force (most comfortable for extended sim sessions)
+
+> ⚠️ **Note:** These features require **factory force anchors** (devices shipped after 8/15/2025) or manually calibrated anchors set in Developer Mode. Without anchors, these controls will not function correctly.
 
 ---
 

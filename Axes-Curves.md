@@ -15,9 +15,9 @@ This is useful for fine-tuning control feel, especially near the stick center or
 ## Editing Curves
 
 ### How to Adjust
-1. Select the axis you want to edit.  
-2. Drag points with the mouse or enter values manually.  
-3. Click **Write Settings to Device** to save.
+1. Select the axis you want to edit.
+2. Drag points with the mouse or enter values manually.
+3. Click **Write Device Settings** to save.
 
 ### Default Curve
 - Linear: input matches output (straight diagonal line).  

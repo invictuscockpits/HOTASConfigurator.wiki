@@ -55,9 +55,9 @@ This allows one grip profile to adapt automatically to multiple sims.
 
 ---
 
-## 📤 Write Settings to Device
-- Sends the settings from the GUI to the device.  
-- Applies all changes immediately.  
+## 📤 Write Device Settings
+- Sends the settings from the GUI to the device.
+- Applies all changes immediately.
 - Use only after verifying board, grip, sim, and calibration selections.
 
 ---
@@ -67,7 +67,7 @@ This allows one grip profile to adapt automatically to multiple sims.
 2. **Read Settings from Device**
 3. Select **Board, Grip, and Sim**
 4. Make adjustments if needed
-5. **Write Settings to Device**
+5. **Write Device Settings**
 
 ---
 

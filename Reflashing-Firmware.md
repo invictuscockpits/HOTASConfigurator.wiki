@@ -68,10 +68,10 @@ If your device becomes unresponsive or cannot be updated via USB, you can recove
 - With the bootloader installed, the device can be updated normally via the Invictus HOTAS Configurator.  
 
 Steps:
-1. Disconnect the ST-Link.  
-2. Connect the device to your PC via USB.  
-3. The device will automatically enter **Flasher Mode**.  
-4. Open the Invictus HOTAS Configurator, go to **Advanced Settings**, and select **Flash Firmware**.  
+1. Disconnect the ST-Link.
+2. Connect the device to your PC via USB.
+3. The device will automatically enter **Flasher Mode**.
+4. Open the Invictus HOTAS Configurator, go to the **Settings** tab, and use the **Firmware Flasher** section.
 5. Choose the `.bin` firmware file from the [latest firmware release](https://github.com/invictuscockpits/invictus-ssc-firmware/releases/latest).  
 
 This process ensures:
