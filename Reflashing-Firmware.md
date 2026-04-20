@@ -1,4 +1,34 @@
-# Reflashing Firmware with ST-Link and STM32 Cube Programmer
+# Reflashing Firmware
+
+Two paths are available for updating firmware on your Invictus device:
+
+1. **Firmware Flasher (Recommended)** — update directly from the Configurator over USB.
+2. **ST-Link Recovery** — emergency recovery for devices that can no longer be reached over USB (corrupt bootloader, bricked device).
+
+---
+
+# Firmware Flasher (Recommended)
+
+For any working device, update firmware directly from the Configurator. No external tools required.
+
+## Steps
+
+Open the **Settings** tab in the Configurator. The Firmware Flasher section includes an on-screen guide that walks through the four steps:
+
+1. **Press Read Device Settings** so that the current settings are loaded into the Configurator.
+2. **Press Enter Flasher Mode.** The device reboots into its bootloader; the button turns green and reads *Ready to flash*.
+3. **Press Flash Firmware** and select the new `.bin` file. Current releases ship with versioned filenames like `InvictusHOTASv2.4.2.8.bin`. A progress bar tracks flash progress.
+4. **After flashing completes**, a *Firmware Updated* popup confirms success. Close it, then **Press Write Device Settings** to finalize your configuration on the new firmware.
+
+> 💡 Step 4 is required. New firmware ships with its default config loaded on first boot, so your board type, sim software, and grip need to be re-written after every flash. The popup reminds you of this.
+
+## Where to get firmware
+
+Download the latest `.bin` from the [firmware releases page](https://github.com/invictuscockpits/invictus-ssc-firmware/releases/latest).
+
+---
+
+# ST-Link Recovery (Emergency Only)
 
 If your device becomes unresponsive or cannot be updated via USB, you can recover it using an **ST-Link** programmer and **STM32 Cube Programmer** software.
 

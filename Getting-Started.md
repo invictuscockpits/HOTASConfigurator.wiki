@@ -77,4 +77,4 @@ The **Visit Wiki** button (green text, below the Board dropdown) provides quick 
 
 ---
 
-👉 Next: see [Overview](Overview) for a walkthrough of each settings tab (Pins, Buttons, Axes, LEDs, Advanced, Developer).
+👉 Next: see [Overview](Overview) for a walkthrough of each settings tab (Pins, Buttons, Axes, Advanced, Developer).

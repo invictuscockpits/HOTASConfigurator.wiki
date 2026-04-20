@@ -5,11 +5,11 @@ This page provides an overview of the tabs and options in the Invictus HOTAS Con
 ---
 
 ## 🔌 Connection
-- The Configurator automatically detects your Invictus HOTAS device when plugged in (firmware version **2.1.1 or later** required).  
+- The Configurator automatically detects your Invictus HOTAS device when plugged in (firmware version **2.4.2.0 or later** required).  
 - The status indicator shows:  
   - **Connected (green)** – device is recognized and ready.  
   - **Disconnected (red)** – no device detected.  
-  - **Incompatible Firmware (yellow)** – firmware is older than v2.1.1.  
+  - **Incompatible Firmware (yellow)** – firmware is older than v2.4.2.0.  
 
 ⚠️ On first connection, you will be prompted to **save your original settings**. Keep this safe, as it contains calibration data unique to your device.
 
@@ -51,15 +51,6 @@ See the [Axes Settings](Axes-Settings) page for full details.
 
 ---
 
-## 📈 Axes Curves
-- Allows shaping axis response with an **11-point curve**.
-- Useful for fine-tuning stick response near center or throttle detents.
-- Typical use cases include exponential curves for pitch/roll and S-curves for throttles.
-
-See the [Axes Curves](Axes-Curves) page for details.
-
----
-
 ## 🔢 Shift Registers
 - Configures external shift register chips for expanding button inputs.
 - Displays configuration for:
@@ -80,7 +71,7 @@ Shift registers allow grip manufacturers to connect more buttons than would othe
 - Adjust **font size** and **USB exchange rate**.
 - **Check for Software Updates** – retrieves latest GUI releases.
 - **Check for Firmware Update** – checks for latest device firmware.
-- **Firmware Flasher** – update device firmware directly from the Configurator.
+- **Firmware Flasher** – update device firmware directly from the Configurator. Includes an on-screen 4-step guide (Read Device Settings → Enter Flasher Mode → Flash Firmware → Write Device Settings) and a confirmation popup once flashing completes.
 - **Restart Application** – restart the Configurator to apply changes.
 - **About Page** – shows version, source links, and Invictus website.
 - **Device Information** – displays model, serial number, manufacture date, and firmware version.

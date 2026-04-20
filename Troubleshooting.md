@@ -5,7 +5,7 @@ This page covers common issues with the **Invictus HOTAS Configurator** and how 
 ---
 
 ## 🚫 Device Not Detected
-- **Firmware Requirement**: Invictus HOTAS Configurator requires firmware **v2.1.1 or later**.  
+- **Firmware Requirement**: Invictus HOTAS Configurator requires firmware **v2.4.2.0 or later**.  
   - Devices shipped before **8/15/2025** may be running older firmware.  
   - These must be updated using the [Legacy Invictus VFT Configurator](https://invictuscockpits.com/pages/invictus-vft-configurator-software) before they can work with the current Configurator.  
 - **Check USB cable** – must be a **data-capable** cable (not charge-only). If labeled *Charge & Sync*, it is usually suitable.  
@@ -53,7 +53,10 @@ During firmware updates, you may see one of these errors:
   - Ensure the **Center** box is checked in **Axes Settings**, and the value is set to **0**.  
   - Re-run calibration.  
   - Verify that **Invert** is not incorrectly selected.  
-  - Add a small **Deadband** (recommended: 6–8) if jitter is present.  
+
+- If axes drift slightly off zero at rest despite calibration being correct:  
+  - Enable **Hysteresis Compensation** on the affected axis (Axes → Extended Settings).  
+  - Particularly effective for force-sensing Invictus grips, where the flexure doesn't always settle to the exact same ADC value after a release. The firmware captures the actual rest position and treats it as a dynamic zero, giving a clean 0 output with fine proportional response from rest.  
 
 - If axis values update too slowly:  
   - Lower the **Filter** level or turn filtering off.  
@@ -71,11 +74,11 @@ During firmware updates, you may see one of these errors:
 ---
 
 ## 🕹️ Legacy Configurator (For Older Devices)
-If your device has firmware older than v2.1.1, it is not supported by the current Configurator.  
+If your device has firmware older than v2.4.2.0, it is not supported by the current Configurator.  
 
 To update:  
 1. Download the [Legacy Invictus VFT Configurator](https://invictuscockpits.com/pages/invictus-vft-configurator-software).  
-2. Download the [Latest Firmware Release](https://github.com/invictuscockpits/invictus-ssc-firmware/releases/latest) (you will need the `.bin` file).  
+2. Download the [Latest Firmware Release](https://github.com/invictuscockpits/invictus-ssc-firmware/releases/latest) (you will need the `.bin` file — e.g., `InvictusHOTASv2.4.2.8.bin`).  
 3. In the legacy Configurator:  
    - Enter **Flasher Mode**.  
    - Select the `.bin` file and flash firmware.  
@@ -93,7 +96,7 @@ If the device does not update and remains stuck on “Invictus VFT”:
 ---
 
 ## ✅ Summary
-- Ensure firmware is v2.1.1 or later for the current Configurator.  
+- Ensure firmware is v2.4.2.0 or later for the current Configurator.  
 - Use the **Legacy Configurator** if your device is older.  
 - Most issues are related to USB cables, ports, or outdated firmware.  
 - If recovery is needed, follow the [Reflashing Firmware](Reflashing-Firmware-with-ST‐Link-and-STM32-Cube-Programmer) guide.  

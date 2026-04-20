@@ -56,6 +56,7 @@ For more precision, you can enter values manually by noting the **Raw Value** (g
 ### **Center Checkbox**
 - When checked: lets you define a fixed center point (recommended).  
 - Best practice: set **Center = 0** for consistent results.  
+- **Default:** Roll (X) and Pitch (Y) ship with Center **checked** and value **0**. All other axes (Z, Rx, Ry, Rz, Slider 1, Slider 2) default to unchecked for throttle/slider use cases.
 
 This is especially important on the pitch axis, since up and down forces differ.
 
@@ -74,23 +75,23 @@ This is especially important on the pitch axis, since up and down forces differ.
 
 ---
 
-## Filters and Deadband
+## Filter and Hysteresis Compensation
 
 ### **Filter**
 - Smooths noisy input.  
 - Levels: **Off, 1–7** (higher = smoother but slower).  
 
-Note: Strain gauges are very sensitive. Filtering can reduce jitter, but at the expense of responsiveness.  
-Use sparingly — deadband is often a better choice.
+Note: Strain gauges are very sensitive. Filtering can reduce jitter, but at the expense of responsiveness. Use sparingly — for force-sensing grips, **Hysteresis Compensation** is usually the better tool.
 
-### **Deadband**
-- Ignores small movements around center to eliminate jitter.  
-- Recommended starting value: **6–8**.  
-- Can be increased further with little impact on flying precision. Continue to increase until you no longer see the output (green) axis jump sporadically.
+### **Hysteresis Compensation**
+Force-sensing grips exhibit mechanical hysteresis: the flexure doesn't return to exactly the same ADC value after every release, so axis output can drift slightly off zero at rest. A large static deadband hides this but robs you of the fine-control value of a force sensor.
 
-### **Dynamic Jitter Control**
-- Automatically scales the deadband based on movement speed.  
-- Helps stabilize axes near center while retaining smooth response at edges.
+- When enabled, the firmware captures the actual rest position after each release and treats it as a **dynamic zero**.  
+- Result: clean zero output at rest, with fine proportional response as soon as you apply a light push in either direction from rest (~250 raw ADC counts of activation).  
+- Activation is **symmetric** around rest, so pushing against the hysteresis direction feels identical to pushing with it.  
+- Recommended for all force-sensing Invictus grips; available as a per-axis checkbox on each axis's Extended Settings panel (beneath the Offset spinbox).
+
+> 💡 Start with Hysteresis Compensation enabled on Roll (X) and Pitch (Y). If you still see drift at rest, increase the axis **Filter** level slightly.
 
 ---
 
@@ -166,4 +167,4 @@ Example: if the divider is set to 2, the axis reports every 2nd count; if set to
 
 
 
-👉 Next: see [Axes Curves](Axes-Curves) for more on shaping response.
+👉 Next: see [Troubleshooting](Troubleshooting) for common axis calibration issues and fixes.
